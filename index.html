@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hareram Kumar — Live Projects Hub &amp; Smart Battery Bench Lab</title>
+<meta name="description" content="Unified directory of Hareram Kumar's live deployed web apps and interactive Smart LiFePO4 Battery Charging 10-ohm dummy-load telemetry bench simulator." />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0c100e;
+    --surface: #131a16;
+    --surface2: #1a241e;
+    --border: #2a3a30;
+    --text: #edf4ee;
+    --muted: #8ea394;
+    --olive: #b8f285;
+    --amber: #f59e0b;
+    --danger: #ef4444;
+    --cyan: #38bdf8;
+    --radius: 12px;
+    --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --mono: 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(12, 16, 14, .9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .brand-pill {
+    font-family: var(--mono); font-size: .78rem; font-weight: 800;
+    background: var(--olive); color: #0c160e; padding: 5px 9px; border-radius: 7px;
+  }
+  .nav-links { display: flex; gap: 22px; font-size: .86rem; color: var(--muted); }
+  .nav-links a:hover { color: var(--olive); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--surface2);
+    color: var(--text); font-size: .83rem; font-weight: 600; transition: .15s;
+  }
+  .btn:hover { border-color: var(--olive); color: var(--olive); }
+  .btn-primary { background: var(--olive); border-color: var(--olive); color: #0d1a0f; }
+  .btn-primary:hover { background: #d4fbac; border-color: #d4fbac; color: #0d1a0f; }
+
+  .hero {
+    padding: 50px 0 40px; border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse 55% 60% at 85% 20%, rgba(184,242,133,.11), transparent 70%);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .74rem;
+    color: var(--olive); background: rgba(184,242,133,.09); border: 1px solid rgba(184,242,133,.28);
+    padding: 4px 11px; border-radius: 99px; margin-bottom: 14px;
+  }
+  h1 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.12; letter-spacing: -.03em; margin-bottom: 12px; }
+  h1 span { color: var(--olive); }
+  .hero-lead { color: var(--muted); max-width: 680px; }
+
+  section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+  .sec-tag { font-family: var(--mono); font-size: .74rem; color: var(--olive); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); letter-spacing: -.025em; margin-bottom: 6px; }
+  .sec-sub { color: var(--muted); font-size: .9rem; margin-bottom: 24px; }
+
+  /* Live Sites Grid */
+  .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
+  .app-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: .18s;
+  }
+  .app-card:hover { transform: translateY(-3px); border-color: var(--olive); }
+  .app-top { display: flex; justify-content: space-between; align-items: center; }
+  .app-tag { font-family: var(--mono); font-size: .7rem; color: var(--olive); background: rgba(184,242,133,.1); padding: 3px 8px; border-radius: 5px; }
+  .live-badge { font-family: var(--mono); font-size: .7rem; color: #34d399; }
+  .app-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .app-card p { font-size: .84rem; color: var(--muted); }
+  .app-actions { display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 12px; }
+
+  /* Battery Bench Lab */
+  .lab-grid { display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: start; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .panel h3 { font-size: 1rem; margin-bottom: 14px; }
+  .control-box { margin-bottom: 18px; }
+  .control-head { display: flex; justify-content: space-between; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+  .control-head span { font-family: var(--mono); color: var(--olive); }
+  input[type=range] { width: 100%; accent-color: var(--olive); cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    padding: 5px 10px; border-radius: 99px; font-size: .76rem; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface2); color: var(--muted);
+  }
+  .chip.active, .chip:hover { border-color: var(--olive); color: var(--olive); background: rgba(184,242,133,.08); }
+
+  /* Simulated Arduino OLED */
+  .oled {
+    background: #050a0d; border: 2px solid #2b3f4c; border-radius: 10px; padding: 16px;
+    font-family: var(--mono); color: #67e8f9; margin-bottom: 16px;
+    box-shadow: inset 0 0 24px rgba(56,189,248,.12);
+  }
+  .oled-top { display: flex; justify-content: space-between; font-size: .72rem; color: #38bdf8; border-bottom: 1px dashed #1e3a4c; padding-bottom: 6px; margin-bottom: 10px; }
+  .oled-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .oled-cell small { display: block; font-size: .68rem; color: #7dd3fc; opacity: .75; }
+  .oled-cell strong { font-size: 1.2rem; color: #e0f2fe; }
+  .oled-alarm {
+    margin-top: 12px; padding: 8px 12px; border-radius: 6px; font-size: .8rem; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .alarm-ok { background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.35); color: #6ee7b7; }
+  .alarm-on { background: rgba(239,68,68,.18); border: 1px solid rgba(239,68,68,.55); color: #fca5a5; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 14px; }
+  th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; color: var(--muted); }
+  td.mono { font-family: var(--mono); }
+
+  .phase-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .phase-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+  .phase-box ul { padding-left: 18px; color: var(--muted); font-size: .86rem; margin-top: 8px; }
+  .phase-box li { margin-bottom: 5px; }
+
+  footer { padding: 28px 0; color: var(--muted); font-size: .84rem; }
+  .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 920px) {
+    .lab-grid, .phase-split { grid-template-columns: 1fr; }
+    .oled-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-pill">HK·HUB</span>
+      <span>Hareram Kumar — Projects Hub</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#apps">Live Websites (5)</a>
+      <a href="#battery-lab">Smart Battery Bench Lab</a>
+      <a href="#scope">Hardware Scope</a>
+    </nav>
+    <div style="display:flex;gap:8px">
+      <a class="btn btn-primary" href="https://hareramkumarsharma2005-glitch.github.io/hareram-portfolio/" target="_blank" rel="noopener">Main Portfolio ↗</a>
+      <a class="btn" href="https://github.com/hareramkumarsharma2005-glitch" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">● LIVE GITHUB PAGES DIRECTORY &amp; EMBEDDED POWER ELECTRONICS BENCH</div>
+    <h1>All Deployed <span>Projects</span> &amp; Smart LiFePO<sub>4</sub> Lab</h1>
+    <p class="hero-lead">
+      Central launchpad linking every live web application on <code>hareramkumarsharma2005-glitch.github.io</code> — plus an interactive bench telemetry simulator built from the recorded 10 Ω dummy-load measurements in <code>projects/smart-battery-charging/test-observations.csv</code>.
+    </p>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="container">
+    <div class="sec-tag">01 / Live Deployments</div>
+    <h2>All Live Websites on GitHub Pages</h2>
+    <p class="sec-sub">Every repository below is deployed live with interactive features and open source code.</p>
+
+    <div class="apps-grid">
+      <article class="app-card">
+        <div>
+          <div class="app-top"><span class="app-tag">PORTFOLIO</span><span class="live-badge">● LIVE</span></div>
+          <h3 style="margin-top:10px">Hareram Kumar Portfolio</h3>
+          <p>Main AI/ML and Electrical Engineering portfolio featuring 8 projects, case studies, and role-specific resumes.</p>
+        </div>
+        <div class="app-actions">
+          <a class="btn btn-primary" href="https://hareramkumarsharma2005-glitch.github.io/hareram-portfolio/" target="_blank" rel="noopener">Open Site ↗</a>
+          <a class="btn" href="https://github.com/hareramkumarsharma2005-glitch/hareram-portfolio" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <article class="app-card">
+        <div>
+          <div class="app-top"><span class="app-tag">COMPUTER VISION</span><span class="live-badge">● LIVE</span></div>
+          <h3 style="margin-top:10px">Vehicle Damage Detection</h3>
+          <p>Interactive two-stage ResNet-18 + YOLOv8-seg pipeline explorer, confidence sweep chart, and 33 real evaluation figures.</p>
+        </div>
+        <div class="app-actions">
+          <a class="btn btn-primary" href="https://hareramkumarsharma2005-glitch.github.io/vehicle-damage-detection/" target="_blank" rel="noopener">Open Site ↗</a>
+          <a class="btn" href="https://github.com/hareramkumarsharma2005-glitch/vehicle-damage-detection" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <article class="app-card">
+        <div>
+          <div class="app-top"><span class="app-tag">MACHINE LEARNING</span><span class="live-badge">● LIVE</span></div>
+          <h3 style="margin-top:10px">Employee Attrition Predictor</h3>
+          <p>Client-side Gradient Boosting classifier (100 trees) running live in browser alongside 1,470-row IBM HR EDA.</p>
+        </div>
+        <div class="app-actions">
+          <a class="btn btn-primary" href="https://hareramkumarsharma2005-glitch.github.io/Employee-Attrition-Prediction/" target="_blank" rel="noopener">Open Site ↗</a>
+          <a class="btn" href="https://github.com/hareramkumarsharma2005-glitch/Employee-Attrition-Prediction" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <article class="app-card">
+        <div>
+          <div class="app-top"><span class="app-tag">WEB APP</span><span class="live-badge">● LIVE</span></div>
+          <h3 style="margin-top:10px">KanFlow — Kanban Board</h3>
+          <p>Interactive collaborative Kanban board with drag-and-drop, WIP limits, checklists, filters, URL state, and cross-tab sync.</p>
+        </div>
+        <div class="app-actions">
+          <a class="btn btn-primary" href="https://hareramkumarsharma2005-glitch.github.io/kanban-board/" target="_blank" rel="noopener">Open Site ↗</a>
+          <a class="btn" href="https://github.com/hareramkumarsharma2005-glitch/kanban-board" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="battery-lab">
+  <div class="container">
+    <div class="sec-tag">02 / Electrical &amp; Embedded Systems</div>
+    <h2>Smart LiFePO<sub>4</sub> Charging Bench Simulator (10 Ω Dummy Load)</h2>
+    <p class="sec-sub">Interactive INA219 + DS18B20 telemetry bench modeled from the recorded November 2026 laboratory observations.</p>
+
+    <div class="lab-grid">
+      <div class="panel">
+        <h3>🔧 LM2596 Buck &amp; Protection Controls</h3>
+
+        <div class="control-box">
+          <div class="control-head">
+            <label>LM2596 Buck Setpoint Voltage</label>
+            <span id="voltDisplay">3.65 V</span>
+          </div>
+          <input type="range" id="voltSlider" min="2.50" max="5.00" step="0.05" value="3.65" oninput="updateBench()" />
+          <div class="chips">
+            <button class="chip" onclick="setPoint(3.30, 28.4)">Test Pt 1: 3.30 V</button>
+            <button class="chip active" onclick="setPoint(3.65, 30.1)">Test Pt 2: 3.65 V</button>
+            <button class="chip" onclick="setPoint(4.35, 31.8)">Test Pt 3: 4.35 V (Alarm)</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-head">
+            <label>Overvoltage Alarm Threshold</label>
+            <span id="threshDisplay">4.20 V</span>
+          </div>
+          <input type="range" id="threshSlider" min="3.80" max="4.50" step="0.05" value="4.20" oninput="updateBench()" />
+        </div>
+
+        <div style="font-size:.81rem;color:var(--muted);border-top:1px solid var(--border);padding-top:12px">
+          <strong>Hardware Chain (Phase I Bench):</strong><br/>
+          230 V AC → 18 V AC Transformer → KBPC3510 Bridge Rectifier → Fuse/Switch + Filter Cap → LM2596 Buck → 10 Ω Dummy Resistor + INA219 + DS18B20 + Arduino Uno
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="oled">
+          <div class="oled-top">
+            <span>ARDUINO UNO · INA219 (I2C 0x40) · DS18B20</span>
+            <span>LOAD: R = 10.0 Ω</span>
+          </div>
+          <div class="oled-grid">
+            <div class="oled-cell"><small>BUS VOLTAGE</small><strong id="oledV">3.65 V</strong></div>
+            <div class="oled-cell"><small>LOAD CURRENT</small><strong id="oledI">0.365 A</strong></div>
+            <div class="oled-cell"><small>LOAD POWER</small><strong id="oledP">1.33 W</strong></div>
+            <div class="oled-cell"><small>PROBE TEMP</small><strong id="oledT">30.1 °C</strong></div>
+          </div>
+          <div id="oledAlarm" class="oled-alarm alarm-ok">
+            <span>STATUS: NORMAL OPERATION</span>
+            <span>BUZZER: OFF</span>
+          </div>
+        </div>
+
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px">
+          <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:6px">
+            <strong>Power Curve P = V² / 10 Ω vs Recorded Lab Points</strong>
+            <span style="font-family:var(--mono);color:var(--olive)">● Recorded CSV Points</span>
+          </div>
+          <svg id="powerSvg" viewBox="0 0 600 170" style="width:100%;height:auto;display:block"></svg>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Test Point</th><th>Buck Setpoint</th><th>Current</th><th>Load Power</th><th>Temp</th><th>Observed Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">#1</td><td class="mono">3.30 V</td><td class="mono">0.330 A</td><td class="mono">1.09 W</td><td class="mono">28.4 °C</td><td>Normal</td></tr>
+            <tr><td class="mono">#2</td><td class="mono">3.65 V</td><td class="mono">0.365 A</td><td class="mono">1.33 W</td><td class="mono">30.1 °C</td><td>Normal</td></tr>
+            <tr><td class="mono">#3</td><td class="mono">4.35 V</td><td class="mono">0.435 A</td><td class="mono">1.89 W</td><td class="mono">—</td><td style="color:var(--danger)"><strong>Alarm (&gt;4.2 V)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="phase-split" id="scope">
+      <div class="phase-box">
+        <strong style="color:var(--olive)">✅ Implemented in Phase I Bench Prototype</strong>
+        <ul>
+          <li>Mains-isolated 230 V / 18 V AC step-down transformer + KBPC3510 rectifier</li>
+          <li>Manual LM2596 buck converter validated across a 10 Ω resistive dummy load</li>
+          <li>Arduino Uno telemetry via INA219 (voltage/current) and DS18B20 (temperature)</li>
+          <li>Verified audible buzzer overvoltage alarm above 4.2 V (observed at 4.35 V)</li>
+        </ul>
+      </div>
+      <div class="phase-box">
+        <strong style="color:var(--amber)">⏳ Proposed Phase II (Not Yet Implemented)</strong>
+        <ul>
+          <li>Closed-loop CC-CV LiFePO<sub>4</sub> regulation via digital buck feedback</li>
+          <li>Arduino-controlled protection relay and MOSFET UPS failover transfer</li>
+          <li>Live LiFePO<sub>4</sub> battery pack integration with dedicated BMS</li>
+          <li>OLED display, remote IoT telemetry, and State-of-Health (SoH) tracking</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <span><strong>Hareram Kumar</strong> · Jadavpur University (B.E. Electrical Engineering, 2027)</span>
+    <div style="display:flex;gap:14px">
+      <a href="https://github.com/hareramkumarsharma2005-glitch/hareram" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a href="https://hareramkumarsharma2005-glitch.github.io/hareram-portfolio/" target="_blank" rel="noopener">Portfolio ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const RECORDED = [
+  { v: 3.30, p: 1.09, label: 'TP1 3.30V' },
+  { v: 3.65, p: 1.33, label: 'TP2 3.65V' },
+  { v: 4.35, p: 1.89, label: 'TP3 4.35V' },
+];
+let customTemp = null;
+
+function setPoint(v, t) {
+  document.getElementById('voltSlider').value = v;
+  customTemp = t;
+  updateBench();
+}
+
+function updateBench() {
+  const v = parseFloat(document.getElementById('voltSlider').value);
+  const thresh = parseFloat(document.getElementById('threshSlider').value);
+  const i = v / 10.0;
+  const p = v * i;
+  const temp = customTemp !== null && (Math.abs(v - 3.30) < 0.01 || Math.abs(v - 3.65) < 0.01)
+    ? customTemp
+    : (26.0 + p * 2.8);
+  customTemp = null;
+
+  document.getElementById('voltDisplay').textContent = v.toFixed(2) + ' V';
+  document.getElementById('threshDisplay').textContent = thresh.toFixed(2) + ' V';
+  document.getElementById('oledV').textContent = v.toFixed(2) + ' V';
+  document.getElementById('oledI').textContent = i.toFixed(3) + ' A';
+  document.getElementById('oledP').textContent = p.toFixed(2) + ' W';
+  document.getElementById('oledT').textContent = temp.toFixed(1) + ' °C';
+
+  const alarmEl = document.getElementById('oledAlarm');
+  if (v > thresh) {
+    alarmEl.className = 'oled-alarm alarm-on';
+    alarmEl.innerHTML = `<span>⚠️ OVERVOLTAGE ALARM (&gt;${thresh.toFixed(2)} V)</span><span>BUZZER: ON</span>`;
+  } else {
+    alarmEl.className = 'oled-alarm alarm-ok';
+    alarmEl.innerHTML = `<span>STATUS: NORMAL OPERATION</span><span>BUZZER: OFF</span>`;
+  }
+
+  document.querySelectorAll('.chips .chip').forEach((c, idx) => {
+    const vals = [3.30, 3.65, 4.35];
+    c.classList.toggle('active', Math.abs(v - vals[idx]) < 0.02);
+  });
+
+  drawPowerSvg(v, p, thresh);
+}
+
+function drawPowerSvg(curV, curP, thresh) {
+  const svg = document.getElementById('powerSvg');
+  const w = 600, h = 170, padL = 42, padR = 16, padT = 14, padB = 26;
+  const xFor = v => padL + ((v - 2.5) / 2.5) * (w - padL - padR);
+  const yFor = p => padT + (1 - p / 2.6) * (h - padT - padB);
+
+  let curve = '';
+  for (let vv = 2.5; vv <= 5.01; vv += 0.1) {
+    const pp = (vv * vv) / 10;
+    curve += `${vv===2.5?'M':'L'}${xFor(vv).toFixed(1)},${yFor(pp).toFixed(1)} `;
+  }
+
+  let grid = '';
+  [0.5, 1.0, 1.5, 2.0, 2.5].forEach(val => {
+    const y = yFor(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="#2a3a30" stroke-dasharray="3 3"/>`;
+    grid += `<text x="${padL-6}" y="${y+4}" text-anchor="end" fill="#8ea394" font-size="10" font-family="monospace">${val.toFixed(1)}W</text>`;
+  });
+  [2.5, 3.0, 3.5, 4.0, 4.5, 5.0].forEach(vv => {
+    grid += `<text x="${xFor(vv)}" y="${h-6}" text-anchor="middle" fill="#8ea394" font-size="10" font-family="monospace">${vv.toFixed(1)}V</text>`;
+  });
+
+  const tx = xFor(thresh);
+  const pts = RECORDED.map(r => `<circle cx="${xFor(r.v)}" cy="${yFor(r.p)}" r="5" fill="#b8f285" stroke="#0c100e" stroke-width="2"/><text x="${xFor(r.v)}" y="${yFor(r.p)-9}" text-anchor="middle" fill="#b8f285" font-size="9" font-family="monospace">${r.label}</text>`).join('');
+
+  svg.innerHTML = `
+    ${grid}
+    <line x1="${tx}" y1="${padT}" x2="${tx}" y2="${h-padB}" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <text x="${tx+4}" y="${padT+10}" fill="#ef4444" font-size="9" font-family="monospace">Alarm ${thresh.toFixed(2)}V</text>
+    <path d="${curve}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+    ${pts}
+    <circle cx="${xFor(curV)}" cy="${yFor(curP)}" r="6" fill="${curV>thresh?'#ef4444':'#38bdf8'}" stroke="#fff" stroke-width="2"/>
+  `;
+}
+
+updateBench();
+</script>
+</body>
+</html>
